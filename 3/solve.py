@@ -1,13 +1,12 @@
-from util.file import file
 import numpy as np
 
-forest =[list(line) for line in file.read("3/input.txt")]
+with open("3/input.txt", "r", encoding="utf-8") as file:
+    forest = [list(line) for line in file.read().splitlines()]
 
 squares = 0
 for x, row in enumerate(forest):
     for y, tree in enumerate(row):
         if forest[x][y] == '#':
-            # print('{}, {}'.format(x, y))
             for i in range(1, len(forest) - y):
                 if (x + i < len(forest)):
                     if (
@@ -16,7 +15,6 @@ for x, row in enumerate(forest):
                         forest[x+i][y+i] == '#'
                     ):
                         squares += 1
-                        # print("Square found at ({}, {}), ({}, {}), ({}, {}), ({}, {})".format(x, y, x+i, y, x, y+i, x+i, y+i))
 print(squares) # part one
 
 squares = 0
@@ -35,7 +33,6 @@ for x, row in enumerate(forest):
                             forest[x+dx+dy][y-dx+dy] == '#'
                         ):
                             squares += 1
-                            print("Square found at ({}, {}), ({}, {}), ({}, {}), ({}, {})".format(x, y, x+dx, y+dy, x+dy, y-dx, x+dx+dy, y-dx+dy))
                     except IndexError:
                         pass
 print(squares) # part two

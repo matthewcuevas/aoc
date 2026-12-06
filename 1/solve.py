@@ -1,6 +1,5 @@
-from util.file import file
-
-ids = file.read("1/input.txt")
+with open("1/input.txt", "r", encoding="utf-8") as file:
+    ids = file.read().splitlines()
 counts = dict.fromkeys(ids, 0)
 
 for id in ids:
