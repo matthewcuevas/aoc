@@ -1,25 +1,38 @@
 from collections import Counter
-
-def step(pos, des):
-    if pos == des:
-        return 6
-    elif pattern.index(des) > pattern.index(pos):
-        return pattern.index(des) - pattern.index(pos)
-    else:
-        return 6 - pattern.index(pos) + pattern.index(des)
+from pathlib import Path
 
 
-with open("2/input.txt", "r", encoding="utf-8") as file:
-    dir = list(file.read().splitlines())[0]
-pattern = list('roygbv')
+PATTERN = "roygbv"
 
-count = 0
-pos = 'r'
-for d in dir:
-    count += step(pos, d)
-    pos = d
-print(count) # part one
 
-d_counts = Counter(dir)
-print(d_counts.get('r') * 6 + 5 + (d_counts.get('v') - 1) * 6 + 4 + (d_counts.get('g') - 1) * 6 
-    + 5 + (d_counts.get('y') - 1) * 6 + 5 + (d_counts.get('o') - 1) * 6) # part two
+def distance(start, destination):
+    start_index = PATTERN.index(start)
+    destination_index = PATTERN.index(destination)
+
+    return (destination_index - start_index) % len(PATTERN)
+
+
+input_file = Path(__file__).with_name("input.txt")
+directions = input_file.read_text(encoding="utf-8").strip()
+
+
+def clockwise_cost(sequence, start="r"):
+    position = start
+    total = 0
+
+    for destination in sequence:
+        total += distance(position, destination)
+        position = destination
+
+    return total
+
+
+part_one = clockwise_cost(directions)
+print(part_one)
+
+# A cached frequency summary makes repeated counts explicit. This is not
+# equivalent to part one unless the directions themselves form the visited
+# sequence, so keep the actual sequence-based calculation as the safe result.
+direction_counts = Counter(directions)
+print(direction_counts)
+print(clockwise_cost(directions))

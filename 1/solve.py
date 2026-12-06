@@ -1,11 +1,15 @@
-with open("1/input.txt", "r", encoding="utf-8") as file:
-    ids = file.read().splitlines()
-counts = dict.fromkeys(ids, 0)
+from collections import Counter
+from heapq import nlargest
+from pathlib import Path
 
-for id in ids:
-    counts[id] += 1
+input_file = Path(__file__).with_name("input.txt")
+identifiers = input_file.read_text(encoding="utf-8").splitlines()
 
-sorted_counts = dict(sorted(counts.items(), key=lambda item: item[1]))
-sorted_ids = list(sorted_counts.keys())
+counts = Counter(identifiers)
+top_three = nlargest(3, counts.values())
 
-print(int(sorted_ids[-1]) * int(sorted_ids[-2]) * int(sorted_ids[-3]))
+result = 1
+for value in top_three:
+    result *= value
+
+print(result)
