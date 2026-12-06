@@ -1,31 +1,29 @@
-with open("4/input.txt", "r", encoding="utf-8") as file:
-    content = file.read()
+from pathlib import Path
 
-sum = 0
-for line in content.splitlines():
-    # print(line)
-    for n in range(1, len(line) + 1):
-        # print(n)
-        check = True
-        for i in range(n):
-            # print(line[i::n])
-            if len(set(line[i::n].replace('?', ''))) > 1:
-                check = False
+
+def find_period(sequence):
+    for period in range(1, len(sequence) + 1):
+        for offset in range(period):
+            values = set(sequence[offset::period].replace("?", ""))
+
+            if len(values) > 1:
                 break
-        if check:
-            sum += n
-            break
-print(sum) # part one
+        else:
+            return period
 
-line = content.replace('\n', '');
-for n in range(1, len(line) + 1):
-    # print(n)
-    check = True
-    for i in range(n):
-        # print(line[i::n])
-        if len(set(line[i::n].replace('?', ''))) > 1:
-            check = False
-            break
-    if check:
-        print(n) # part two
-        break
+    raise ValueError("No period found")
+
+
+input_file = Path(__file__).with_name("input.txt")
+content = input_file.read_text(encoding="utf-8")
+
+part_one = sum(
+    find_period(line)
+    for line in content.splitlines()
+)
+
+line = content.replace("\n", "")
+part_two = find_period(line)
+
+print(part_one)
+print(part_two)

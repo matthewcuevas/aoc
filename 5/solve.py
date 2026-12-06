@@ -1,4 +1,3 @@
-# filepath: /home/matthew/Documents/projects/aoc/5/solve.py
 import re
 from pathlib import Path
 
@@ -31,7 +30,7 @@ def apply_button(value, button):
         text = str(value)
         return int(text[:-1]) if len(text) > 1 else 0
 
-    digit_match = re.search(r"\d$", button)
+    digit_match = re.search(r"\d", button)
     if digit_match is None:
         raise ValueError(f"Invalid append button: {button}")
 
